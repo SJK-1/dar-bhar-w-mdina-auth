@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <title>Email confirmation | Dar, Bhar w Mdina</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      background: #edf5f2;
+      color: #173c38;
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 31rem);
+      padding: clamp(1.5rem, 6vw, 3rem);
+      border: 1px solid #c9ded8;
+      border-radius: 1.5rem;
+      background: #fff;
+    }
+    .brand { margin: 0; font-weight: 650; color: #15574f; }
+    h1 { margin: 1rem 0 .5rem; font-size: clamp(1.75rem, 6vw, 2.4rem); line-height: 1.14; }
+    p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand">Dar, Bhar w Mdina <span lang="ar" dir="rtl">دار، بحر ومدينة</span></p>
+    <h1 id="heading">Email confirmation</h1>
+    <p id="message">To confirm your email, open the confirmation link sent by Dar, Bhar w Mdina.</p>
+  </main>
+  <script>
+    const url = new URL(window.location.href);
+    const fragment = new URLSearchParams(url.hash.slice(1));
+    const failed = [url.searchParams, fragment].some(params =>
+      ['error', 'error_code', 'error_description'].some(key => params.has(key))
+    );
+    const confirmed = Boolean(url.searchParams.get('code') || fragment.get('access_token'));
+
+    if (url.search || url.hash) {
+      window.history.replaceState(null, '', url.pathname);
+    }
+
+    if (failed || confirmed) {
+      document.getElementById('heading').textContent = failed
+        ? 'This link could not confirm your email'
+        : 'Email confirmed';
+      document.getElementById('message').textContent = failed
+        ? 'Try signing in to Dar, Bhar w Mdina. If the app says your email is unconfirmed, request a new confirmation email.'
+        : 'Open the Dar, Bhar w Mdina app and sign in with the email and password you used to create your account.';
+    }
+  </script>
+</body>
+</html>
